@@ -49,8 +49,10 @@ int main(){
 
 
         for(int i=0;i<n;i++){
-
-            for(int j=n-1;j>=i;j--){
+          
+            if(b[i]!=1){
+          
+                for(int j=n-1;j>=i;j--){
               
                 if(a[i]>a[j]){
                     b[i]=1;
@@ -64,21 +66,8 @@ int main(){
 
             }
 
-        }
-
-       
-        for(int i=0;i<n;i++){
-         
-            if(a[i]==*min_it){
-                b[i]=1;
-
             }
-
-            else if(a[i]==*max_it){
-                b[i]=1;
-
-            }
-
+            
         }
 
         b[0]=1;
@@ -99,4 +88,3 @@ int main(){
     return 0;
     
 }
-
