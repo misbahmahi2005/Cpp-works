@@ -15,71 +15,52 @@ int main(){
 
     while(t--){
         
-        int n;
+       cin>>n ;
 
-        cin>>n;
+       vector<int>a(n+1), pref(n+1, INT_MAX), suff(n+2);
 
-        vector<int>a(n);
-         vector<int>b(n);
+       for(int i=1;i<=n;i++){
 
-        for(int i=0;i<n;i++){
-            cin>>a[i];
-            b[i]=a[i];
+        cin>>a[i];
+
+       }
+
+      for(int i=1;i<=n;i++){
+
+        pref[i]=min(pref[i-1],a[i]);
+
+      }
+
+      for(int i=n;i>=1;i--){
+
+        suff[i]=max(suff[i+1],a[i]);
+
+
+      }
+
+      vector<int>b(n+1);
+
+      for(int i=1;i<=n;i++){
+       
+        if(a[i]<=pref[i]||a[i]>=suff[i]){
+            b[i]=1;
+
         }
 
-        auto min_it=min_element(a.begin(),a.end());
-        auto max_it=max_element(a.begin(),a.end());
- 
-        
-         for(int i=0;i<n;i++){
-         
-            for(int j=0;j<=i;j++){
-              if(a[i]<a[j]){
-                b[i]=1;
-                
-              }
-              else if(a[i]>a[j]){
-                b[i]=0;
-                break;
-              }
+        else{
 
-            }
-         
+            b[i]=0;
+
         }
 
+      }
 
-        for(int i=0;i<n;i++){
-          
-            if(b[i]!=1){
-          
-                for(int j=n-1;j>=i;j--){
-              
-                if(a[i]>a[j]){
-                    b[i]=1;
-                }
-
-                else if(a[i]<a[j]){
-                    b[i]=0;
-                    break;
-
-                }
-
-            }
-
-            }
-            
-        }
-
-        b[0]=1;
-        b[n-1]=1;
-        
-
-        for(int i=0;i<n;i++){
+        for(int i=1;i<=n;i++){
 
             cout<<b[i];
 
         }
-
+       
         cout<<"\n";
 
 
